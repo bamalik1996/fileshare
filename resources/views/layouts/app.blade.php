@@ -232,7 +232,7 @@
     <script src="{{ \App\Support\Asset::url('assets/js/pwa-manager.min.js') }}" defer></script>
     {{-- Realtime + clipboard sync (Requirements 10, 14) --}}
     <script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.19.0/dist/echo.iife.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.19.0/dist/echo.iife.min.js" defer></script>
     <script src="{{ \App\Support\Asset::url('assets/js/realtime.min.js') }}" defer></script>
     <script src="{{ \App\Support\Asset::url('assets/js/clipboard-sync.min.js') }}" defer></script>
 
