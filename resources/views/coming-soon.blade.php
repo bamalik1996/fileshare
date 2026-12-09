@@ -15,18 +15,7 @@
   "@@type": "WebPage",
   "name": "Coming Soon - New Features",
   "description": "Exciting new features coming to AirToShare file sharing platform",
-  "url": "{{ url('/coming-soon') }}",
-  "mainEntity": {
-    "@@type": "WebApplication",
-    "name": "AirToShare",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web Browser",
-    "offers": {
-      "@@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
+  "url": "{{ url('/coming-soon') }}"
 }
 </script>
 @endsection

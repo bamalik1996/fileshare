@@ -12,13 +12,7 @@
   "@@type": "WebPage",
   "name": "500 - Server Error",
   "description": "Internal server error on AirToShare file sharing platform",
-  "url": "{{ url()->current() }}",
-  "mainEntity": {
-    "@@type": "WebApplication",
-    "name": "AirToShare",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web Browser"
-  }
+  "url": "{{ url()->current() }}"
 }
 </script>
 @endsection

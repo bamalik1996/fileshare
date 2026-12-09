@@ -11,7 +11,7 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/how-it-works', 'howItWorks');
     Route::get('/faq', 'faq');
     Route::get('/feedback', 'feedback');
-    Route::get('/coming-soon', 'comingSoon');
+    Route::get('/coming-soon', 'comingSoon')->name('coming-soon');
     Route::get('/airdrop-for-pc', 'airdropForPc');
     Route::get('/airdrop-for-android', 'airdropForAndroid');
     Route::get('/online-clipboard', 'onlineClipboard');

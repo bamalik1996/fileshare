@@ -39,7 +39,6 @@ class SitemapController extends Controller
             'feedback' => ['priority' => '0.6', 'freq' => 'monthly'],
             'blog' => ['priority' => '0.9', 'freq' => 'daily'],
             //'smart-file-organization' => ['priority' => '0.8', 'freq' => 'monthly'],
-            'coming-soon' => ['priority' => '0.5', 'freq' => 'monthly'],
         ];
 
         foreach ($pages as $path => $meta) {

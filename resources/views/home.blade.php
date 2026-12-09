@@ -12,32 +12,13 @@
     <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
-  "@@type": "WebApplication",
+  "@@type": "WebSite",
+  "@@id": "{{ url('/') }}#website",
   "name": "AirToShare",
-  "description": "Instant file sharing across devices on the same network",
   "url": "{{ url('/') }}",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
-  "image": "{{ url('/logo.svg') }}",
-  "offers": {
-    "@@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "featureList": [
-    "Instant file sharing",
-    "Text sharing",
-    "Cross-device compatibility",
-    "No account required",
-    "Local network only",
-    "Secure file transfer"
-  ],
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
-  "softwareVersion": "1.0",
-  "author": {
-    "@@type": "Organization",
-    "name": "AirToShare"
-  }
+  "description": "Free browser-based file and text sharing between any devices: on the same Wi-Fi, by share link, QR code or room code. No app, no signup.",
+  "inLanguage": "en",
+  "publisher": { "@@type": "Organization", "name": "AirToShare", "url": "{{ url('/') }}" }
 }
 </script>
 @endsection

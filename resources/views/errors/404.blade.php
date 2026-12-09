@@ -13,13 +13,7 @@
   "@@type": "WebPage",
   "name": "404 - Page Not Found",
   "description": "Page not found error on AirToShare file sharing platform",
-  "url": "{{ url()->current() }}",
-  "mainEntity": {
-    "@@type": "WebApplication",
-    "name": "AirToShare",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web Browser"
-  }
+  "url": "{{ url()->current() }}"
 }
 </script>
 @endsection

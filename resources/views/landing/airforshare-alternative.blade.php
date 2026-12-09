@@ -33,7 +33,7 @@
     { "@@type": "ListItem", "position": 2, "name": "PairDrop", "url": "https://pairdrop.net/" },
     { "@@type": "ListItem", "position": 3, "name": "LocalSend", "url": "https://localsend.org/" },
     { "@@type": "ListItem", "position": 4, "name": "ShareDrop", "url": "https://www.sharedrop.io/" },
-    { "@@type": "ListItem", "position": 5, "name": "AirDrop & Quick Share (built-in)" }
+    { "@@type": "ListItem", "position": 5, "name": "AirDrop & Quick Share (built-in)", "url": "{{ url('/send-files-between-devices') }}" }
   ]
 }
     </script>

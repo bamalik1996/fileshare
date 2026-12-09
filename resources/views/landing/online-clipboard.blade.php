@@ -9,15 +9,14 @@
     <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
-  "@@type": "WebApplication",
-  "name": "AirToShare – Online Clipboard",
-  "description": "Share text and sync your clipboard across devices in the browser",
+  "@@type": "WebPage",
+  "@@id": "{{ url()->current() }}#webpage",
+  "name": "Online Clipboard – Copy & Paste Between Devices",
+  "description": "A free online clipboard to share text and copy-paste between your phone, PC and other devices instantly. Live sync in a Room, no app and no signup.",
   "url": "{{ url()->current() }}",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
-  "image": "{{ url('/logo.svg') }}",
-  "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "browserRequirements": "Requires JavaScript. Requires HTML5."
+  "inLanguage": "en",
+  "isPartOf": { "@@id": "{{ url('/') }}#website" },
+  "publisher": { "@@type": "Organization", "name": "AirToShare", "url": "{{ url('/') }}" }
 }
     </script>
 @endsection
