@@ -9,15 +9,14 @@
     <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
-  "@@type": "WebApplication",
-  "name": "AirToShare – AirDrop for Android",
-  "description": "Browser-based AirDrop alternative for Android phones",
+  "@@type": "WebPage",
+  "@@id": "{{ url()->current() }}#webpage",
+  "name": "AirDrop for Android – Share Files With iPhone & PC",
+  "description": "No AirDrop between Android, iPhone and PC? AirToShare does it in any browser. Send files and text instantly. No app, no signup.",
   "url": "{{ url()->current() }}",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
-  "image": "{{ url('/logo.svg') }}",
-  "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "browserRequirements": "Requires JavaScript. Requires HTML5."
+  "inLanguage": "en",
+  "isPartOf": { "@@id": "{{ url('/') }}#website" },
+  "publisher": { "@@type": "Organization", "name": "AirToShare", "url": "{{ url('/') }}" }
 }
     </script>
 @endsection
