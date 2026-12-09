@@ -49,6 +49,10 @@ test('homepage loads the share tool without script errors', async ({ page }) => 
     // initializeApp() ran: it fills the IP chip from "…".
     await expect(page.locator('#userIp')).not.toHaveText('…', { timeout: 10_000 });
 
+    // The realtime libraries (CDN) loaded and expose their globals.
+    expect(await page.evaluate(() => typeof (window as any).Echo)).toBe('function');
+    expect(await page.evaluate(() => typeof (window as any).Pusher)).toBe('function');
+
     expect(unexpected(errors)).toEqual([]);
 });
 
