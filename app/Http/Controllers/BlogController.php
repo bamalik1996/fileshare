@@ -595,21 +595,41 @@ class BlogController extends Controller
      */
     public function show($slug)
     {
-        $blogs = $this->getBlogs();
-        $blog = collect($blogs)->firstWhere('slug', $slug);
+        $blogs = array_values($this->getBlogs());
+        $index = array_search($slug, array_column($blogs, 'slug'), true);
 
-        if (! $blog) {
+        if ($index === false) {
             abort(404);
         }
 
-        // Get related posts (same category first, exclude current)
-        $relatedBlogs = collect($blogs)
-            ->filter(fn ($item) => $item['slug'] !== $slug)
-            ->sortByDesc(fn ($item) => (int) ($item['category'] === $blog['category']))
-            ->take(3)
-            ->values()
-            ->all();
+        $blog = $blogs[$index];
+        $count = count($blogs);
 
-        return view('blog-detail', compact('blog', 'relatedBlogs'));
+        // Walk the list starting just after the current post (wrapping around),
+        // so every post gets linked from its neighbours instead of the same
+        // three posts being "related" everywhere.
+        $forward = [];
+        $backward = [];
+        for ($step = 1; $step < $count; $step++) {
+            $forward[] = $blogs[($index + $step) % $count];
+            $backward[] = $blogs[($index - $step + $count) % $count];
+        }
+
+        // Up to two from the same category (looking ahead) plus at least one
+        // from another category (looking back), so posts in small categories
+        // still get linked from several other posts.
+        $sameCategory = array_values(array_filter($forward, fn ($item) => $item['category'] === $blog['category']));
+        $otherCategory = array_values(array_filter($backward, fn ($item) => $item['category'] !== $blog['category']));
+        $relatedBlogs = array_slice(array_merge(
+            array_slice($sameCategory, 0, 2),
+            $otherCategory,
+            array_slice($sameCategory, 2)
+        ), 0, 3);
+
+        // Previous = newer post, next = older post; wraps at both ends.
+        $newerBlog = $count > 1 ? $blogs[($index - 1 + $count) % $count] : null;
+        $olderBlog = $count > 1 ? $blogs[($index + 1) % $count] : null;
+
+        return view('blog-detail', compact('blog', 'relatedBlogs', 'newerBlog', 'olderBlog'));
     }
 }

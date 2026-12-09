@@ -100,6 +100,23 @@
         </footer>
     </article>
 
+    @if ($newerBlog || $olderBlog)
+        <nav class="blog-article-pager" aria-label="More articles">
+            @if ($newerBlog)
+                <a href="{{ route('blog.show', $newerBlog['slug']) }}" class="blog-article-pager-link blog-article-pager-link--prev">
+                    <span class="blog-article-pager-label"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous article</span>
+                    <span class="blog-article-pager-title">{{ $newerBlog['title'] }}</span>
+                </a>
+            @endif
+            @if ($olderBlog)
+                <a href="{{ route('blog.show', $olderBlog['slug']) }}" class="blog-article-pager-link blog-article-pager-link--next">
+                    <span class="blog-article-pager-label">Next article <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="blog-article-pager-title">{{ $olderBlog['title'] }}</span>
+                </a>
+            @endif
+        </nav>
+    @endif
+
     @if (count($relatedBlogs) > 0)
         <section class="blog-article-related" aria-labelledby="related-posts-heading">
             <h2 class="blog-article-related-heading" id="related-posts-heading">
