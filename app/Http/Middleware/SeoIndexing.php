@@ -34,6 +34,8 @@ class SeoIndexing
         'account.shares.favourite',
         'account.shares.public.enable',
         'account.shares.public.disable',
+        // Placeholder page: not linked from anywhere, kept out of the index.
+        'coming-soon',
     ];
 
     public function handle(Request $request, Closure $next): Response

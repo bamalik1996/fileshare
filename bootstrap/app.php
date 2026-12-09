@@ -20,7 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('account.shares'));
 
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
-        $middleware->append(\App\Http\Middleware\SeoIndexing::class);
+        // In the `web` group, not global: global middleware runs before route
+        // matching, so $request->route() was always null there and no page
+        // ever got its noindex.
+        $middleware->appendToGroup('web', \App\Http\Middleware\SeoIndexing::class);
 
         // ResolvePrincipal runs on every request so $request->principal()
         // is always populated for controllers, services, gates, and

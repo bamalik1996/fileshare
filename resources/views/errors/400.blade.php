@@ -12,13 +12,7 @@
   "@@type": "WebPage",
   "name": "400 - Bad Request",
   "description": "Bad request error on AirToShare file sharing platform",
-  "url": "{{ url()->current() }}",
-  "mainEntity": {
-    "@@type": "WebApplication",
-    "name": "AirToShare",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web Browser"
-  }
+  "url": "{{ url()->current() }}"
 }
 </script>
 @endsection
