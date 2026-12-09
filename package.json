@@ -5,11 +5,13 @@
     "scripts": {
         "test": "vitest run",
         "test:watch": "vitest",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "build:assets": "node scripts/build-assets.mjs"
     },
     "devDependencies": {
         "@playwright/test": "1.60.0",
         "axe-core": "4.11.4",
+        "esbuild": "0.25.10",
         "fast-check": "4.8.0",
         "jsdom": "29.1.1",
         "marked": "18.0.4",
