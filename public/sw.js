@@ -1,14 +1,14 @@
-/* AirToShare service worker — shell cache v4 (Requirement 19) */
-const CACHE_VERSION = 4;
+/* AirToShare service worker — shell cache v5 (Requirement 19) */
+const CACHE_VERSION = 5;
 const CACHE_NAME = 'airtoshare-shell-v' + CACHE_VERSION;
 
 const PRECACHE = [
     '/',
     '/manifest.webmanifest',
     '/assets/css/bulma.min.css',
-    '/assets/css/custom.css',
-    '/assets/js/theme-manager.js',
-    '/assets/js/clipboard.js',
+    '/assets/css/custom.min.css',
+    '/assets/js/theme-manager.min.js',
+    '/assets/js/clipboard.min.js',
     '/android-chrome-192x192.png',
     '/android-chrome-512x512.png',
 ];

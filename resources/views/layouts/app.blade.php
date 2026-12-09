@@ -121,7 +121,7 @@
     <meta name="twitter:site" content="@AirToShare">
     <meta name="twitter:creator" content="@AirToShare">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="{{ asset('assets/css/custom.css') }}?v=24" rel="stylesheet" />
+    <link href="{{ \App\Support\Asset::url('assets/css/custom.min.css') }}" rel="stylesheet" />
 
     <!-- Schema.org JSON-LD -->
     @yield('schema')
@@ -202,7 +202,7 @@
     <!-- Bulma CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/bulma.min.css') }}">
     <!-- 2026 redesign layer: must load after custom.css and Bulma -->
-    <link rel="stylesheet" href="{{ asset('assets/css/redesign.css') }}?v=3">
+    <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/redesign.min.css') }}">
     <script src="{{ asset('assets/js/jquery.min.js') }}" defer></script>
     <script defer>
         document.addEventListener('DOMContentLoaded', function () {
@@ -217,24 +217,24 @@
     <!-- QR Code Library -->
     <script src="{{ asset('assets/js/qrcode.min.js') }}" defer></script>
     <!-- Theme Manager (Requirement 4: toggle, persistence, runtime contrast self-check) -->
-    <script src="{{ asset('assets/js/theme-manager.js') }}?v=1" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/theme-manager.min.js') }}" defer></script>
     <!-- Clipboard Component (Requirement 5: tri-strategy copy with disabled-while-in-flight,
          confirm indicator, and persistent error banner). Data-attribute driven; binds to
          any [data-copy] / [data-copy-text] element in the page. -->
-    <script src="{{ asset('assets/js/clipboard.js') }}?v=1" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/clipboard.min.js') }}" defer></script>
     <!-- Preview Renderer (Requirement 6: classifier, lazy-load via IntersectionObserver,
          5s out-of-view release, 10s load-error retry control). Data-attribute driven;
          binds to any .preview-row element in the page. -->
-    <script src="{{ asset('assets/js/preview-renderer.js') }}?v=4" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/preview-renderer.min.js') }}" defer></script>
     {{-- Rich text editor removed — plain textarea for quick text sharing --}}
-    <script src="{{ asset('assets/js/upload-manager.js') }}?v=3" defer></script>
-    <script src="{{ asset('assets/js/encryption-module.js') }}?v=2" defer></script>
-    <script src="{{ asset('assets/js/pwa-manager.js') }}?v=2" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/upload-manager.min.js') }}" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/encryption-module.min.js') }}" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/pwa-manager.min.js') }}" defer></script>
     {{-- Realtime + clipboard sync (Requirements 10, 14) --}}
     <script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.19.0/dist/echo.iife.js" defer></script>
-    <script src="{{ asset('assets/js/realtime.js') }}?v=3" defer></script>
-    <script src="{{ asset('assets/js/clipboard-sync.js') }}?v=1" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/realtime.min.js') }}" defer></script>
+    <script src="{{ \App\Support\Asset::url('assets/js/clipboard-sync.min.js') }}" defer></script>
 
 
 
