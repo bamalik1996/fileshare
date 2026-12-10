@@ -39,7 +39,7 @@
             <div class="level-up-icon" aria-hidden="true">
                 <i class="fas fa-rocket"></i>
             </div>
-            <h2 class="level-up-title" id="levelUpTitle">Share ready — go further?</h2>
+            <p class="level-up-title" id="levelUpTitle">Share ready — go further?</p>
             <p class="level-up-text">
                 You can keep sharing as a guest. A free account adds power tools for the same workflow:
             </p>

@@ -371,7 +371,7 @@
         <div class="preview-modal-content">
             <div class="preview-modal-header">
                 <div class="preview-file-info">
-                    <h3 id="previewFileName">File Name</h3>
+                    <p class="preview-file-name" id="previewFileName">File Name</p>
                     <span id="previewFileSize">File Size</span>
                 </div>
                 <div class="preview-modal-actions">
@@ -443,7 +443,7 @@
                             <i class="fa-solid fa-file" id="pvDlIcon"></i>
                             <span class="pv-dl-ext" id="pvDlExt">FILE</span>
                         </div>
-                        <h4 class="pv-dl-name" id="pvDlName"></h4>
+                        <p class="pv-dl-name" id="pvDlName"></p>
                         <p class="pv-dl-meta" id="pvDlMeta"></p>
                         <p class="pv-dl-note" id="pvDlNote">Preview isn't available for this file type. Download it to open it on your device.</p>
                         <button class="modern-btn pv-dl-btn" id="previewDocDownloadBtn">
