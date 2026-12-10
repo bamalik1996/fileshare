@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // matching, so $request->route() was always null there and no page
         // ever got its noindex.
         $middleware->appendToGroup('web', \App\Http\Middleware\SeoIndexing::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\CollapseHtmlWhitespace::class);
 
         // ResolvePrincipal runs on every request so $request->principal()
         // is always populated for controllers, services, gates, and

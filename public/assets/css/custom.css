@@ -8473,6 +8473,21 @@ body.level-up-open {
     gap: 0.55rem;
 }
 
+.feedback-page-tips {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.15rem;
+    list-style: disc;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.feedback-page-tips strong {
+    color: var(--text-primary);
+}
+
 .feedback-page-channel {
     display: flex;
     align-items: center;
