@@ -3,7 +3,6 @@
 
 <head>
 
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'AirToShare - Instant File Sharing Across Devices')</title>
@@ -62,7 +61,7 @@
         })();
     </script>
 
-    <!-- SEO Meta Tags -->
+    {{-- SEO Meta Tags --}}
     <meta name="description" content="@yield('description', 'AirToShare - Share files and text instantly across devices on the same network. Simple, fast, and secure file sharing without accounts or external servers.')">
     <meta name="keywords" content="@yield('keywords', 'file sharing, instant sharing, local network, secure sharing, cross-device, no account required')">
 
@@ -79,24 +78,24 @@
         <link rel="canonical" href="{{ url()->current() }}">
     @endunless
 
-    <!-- Additional SEO Meta Tags -->
+    {{-- Additional SEO Meta Tags --}}
     <meta name="language" content="English">
     <meta name="revisit-after" content="7 days">
     <meta name="distribution" content="global">
     <meta name="rating" content="general">
     <meta name="copyright" content="AirToShare {{ date('Y') }}">
 
-    <!-- Favicon and Icons -->
+    {{-- Favicon and Icons --}}
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
     <link rel="manifest" href="{{ route('manifest.show') }}">
-    <!-- Sitemap Reference -->
+    {{-- Sitemap Reference --}}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
-    <!-- Open Graph Meta Tags -->
+    {{-- Open Graph Meta Tags --}}
     <meta property="og:title" content="@yield('og_title', \Illuminate\Support\Facades\View::getSection('title', 'AirToShare - Instant File Sharing'))">
     <meta property="og:description" content="@yield('og_description', \Illuminate\Support\Facades\View::getSection('description', 'Share files and text instantly across devices on the same network. Simple, fast, and secure.'))">
     <meta property="og:type" content="@yield('og_type', 'website')">
@@ -113,7 +112,7 @@
     <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID">
     <meta property="fb:pages" content="airtoshare">
 
-    <!-- Twitter Card Meta Tags -->
+    {{-- Twitter Card Meta Tags --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('twitter_title', \Illuminate\Support\Facades\View::getSection('title', 'AirToShare - Instant File Sharing'))">
     <meta name="twitter:description" content="@yield('twitter_description', \Illuminate\Support\Facades\View::getSection('description', 'Share files and text instantly across devices on the same network.'))">
@@ -123,10 +122,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="{{ \App\Support\Asset::url('assets/css/custom.min.css') }}" rel="stylesheet" />
 
-    <!-- Schema.org JSON-LD -->
+    {{-- Schema.org JSON-LD --}}
     @yield('schema')
 
-    <!-- Additional Schema for Organization -->
+    {{-- Additional Schema for Organization --}}
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -149,7 +148,7 @@
     }
     </script>
 
-    <!-- Breadcrumb Schema -->
+    {{-- Breadcrumb Schema --}}
     @if (request()->path() !== '/' && ! $isNoindexPage)
         @php
             $breadcrumbItems = [
@@ -187,44 +186,34 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     @endif
 
-
-
-    <!-- Google Fonts: Bricolage Grotesque (display), Manrope (UI), JetBrains Mono (data) -->
+    {{-- Google Fonts: Bricolage Grotesque (display), Manrope (UI), JetBrains Mono (data) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <!-- Font Awesome (Deferred) -->
+    {{-- Font Awesome --}}
+    {{-- Font Awesome (Deferred) --}}
     <link rel="preload" href="{{ asset('assets/font-awesome/css/all.min.css') }}" as="style"
         onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/all.min.css') }}">
     </noscript>
-    <!-- Bulma CSS -->
+    {{-- Bulma CSS --}}
     <link rel="stylesheet" href="{{ asset('assets/css/bulma.min.css') }}">
-    <!-- 2026 redesign layer: must load after custom.css and Bulma -->
+    {{-- 2026 redesign layer: must load after custom.css and Bulma --}}
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/redesign.min.css') }}">
     <script src="{{ asset('assets/js/jquery.min.js') }}" defer></script>
-    <script defer>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (window.jQuery) {
-                jQuery.ajaxSetup({
-                    xhrFields: { withCredentials: true },
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                });
-            }
-        });
-    </script>
-    <!-- QR Code Library -->
+    {{-- Site-wide behaviour: nav, toasts, safeGtag, PWA banner, service worker --}}
+    <script src="{{ \App\Support\Asset::url('assets/js/site.min.js') }}" defer></script>
+    {{-- QR Code Library --}}
     <script src="{{ asset('assets/js/qrcode.min.js') }}" defer></script>
-    <!-- Theme Manager (Requirement 4: toggle, persistence, runtime contrast self-check) -->
+    {{-- Theme Manager (Requirement 4: toggle, persistence, runtime contrast self-check) --}}
     <script src="{{ \App\Support\Asset::url('assets/js/theme-manager.min.js') }}" defer></script>
-    <!-- Clipboard Component (Requirement 5: tri-strategy copy with disabled-while-in-flight,
+    {{-- Clipboard Component (Requirement 5: tri-strategy copy with disabled-while-in-flight,
          confirm indicator, and persistent error banner). Data-attribute driven; binds to
-         any [data-copy] / [data-copy-text] element in the page. -->
+         any [data-copy] / [data-copy-text] element in the page. --}}
     <script src="{{ \App\Support\Asset::url('assets/js/clipboard.min.js') }}" defer></script>
-    <!-- Preview Renderer (Requirement 6: classifier, lazy-load via IntersectionObserver,
+    {{-- Preview Renderer (Requirement 6: classifier, lazy-load via IntersectionObserver,
          5s out-of-view release, 10s load-error retry control). Data-attribute driven;
-         binds to any .preview-row element in the page. -->
+         binds to any .preview-row element in the page. --}}
     <script src="{{ \App\Support\Asset::url('assets/js/preview-renderer.min.js') }}" defer></script>
     {{-- Rich text editor removed — plain textarea for quick text sharing --}}
     <script src="{{ \App\Support\Asset::url('assets/js/upload-manager.min.js') }}" defer></script>
@@ -236,97 +225,10 @@
     <script src="{{ \App\Support\Asset::url('assets/js/realtime.min.js') }}" defer></script>
     <script src="{{ \App\Support\Asset::url('assets/js/clipboard-sync.min.js') }}" defer></script>
 
-
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const burger = document.querySelector('.navbar-burger');
-            const menu = document.getElementById('siteNavMenu');
-
-            function setNavOpen(open) {
-                if (!burger || !menu) return;
-                menu.classList.toggle('is-active', open);
-                burger.classList.toggle('is-active', open);
-                burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-                document.body.classList.toggle('nav-open', open);
-            }
-
-            if (burger && menu) {
-                burger.addEventListener('click', () => {
-                    setNavOpen(!menu.classList.contains('is-active'));
-                });
-
-                menu.querySelectorAll('.navbar-pill, .navbar-auth-btn').forEach((link) => {
-                    link.addEventListener('click', () => setNavOpen(false));
-                });
-
-                document.addEventListener('keydown', (event) => {
-                    if (event.key === 'Escape') {
-                        setNavOpen(false);
-                    }
-                });
-
-                document.addEventListener('click', (event) => {
-                    if (!menu.classList.contains('is-active')) return;
-                    if (menu.contains(event.target) || burger.contains(event.target)) return;
-                    setNavOpen(false);
-                });
-            }
-        });
-
-        // Toast Notification System
-        window.showToast = function(type, title, message, duration = 4000) {
-            const toastContainer = $('.toast-container');
-            if (toastContainer.length === 0) {
-                $('body').append('<div class="toast-container"></div>');
-            }
-
-            const iconMap = {
-                success: 'fas fa-check-circle',
-                error: 'fas fa-exclamation-circle',
-                info: 'fas fa-info-circle',
-                warning: 'fas fa-exclamation-triangle'
-            };
-
-            const toast = $(`
-                <div class="toast ${type}">
-                    <div class="toast-icon">
-                        <i class="${iconMap[type] || iconMap.info}"></i>
-                    </div>
-                    <div class="toast-content">
-                        <div class="toast-title">${title}</div>
-                        <div class="toast-message">${message}</div>
-                    </div>
-                    <button class="toast-close">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            `);
-
-            $('.toast-container').append(toast);
-
-            // Show toast
-            setTimeout(() => toast.addClass('show'), 100);
-
-            // Auto remove
-            setTimeout(() => {
-                toast.removeClass('show');
-                setTimeout(() => toast.remove(), 300);
-            }, duration);
-
-            // Manual close
-            toast.find('.toast-close').click(function() {
-                toast.removeClass('show');
-                setTimeout(() => toast.remove(), 300);
-            });
-        };
-    </script>
-
-
-    <!-- Google Analytics (Add your tracking ID) -->
+    {{-- Google Analytics (Add your tracking ID) --}}
     @if (config('app.env') === 'production')
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <!-- Google tag (gtag.js) -->
+        {{-- Global site tag (gtag.js) - Google Analytics --}}
+        {{-- Google tag (gtag.js) --}}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-0228GR7HD3"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
@@ -340,22 +242,13 @@
         </script>
     @endif
 
-    <script>
-        window.safeGtag = function() {
-            if (typeof gtag === 'function') {
-                gtag(...arguments);
-            } else {
-                console.log('[Analytics-Dev]', ...arguments);
-            }
-        };
-    </script>
 </head>
 
 <body>
-    <!-- Toast Container -->
+    {{-- Toast Container --}}
     <div class="toast-container"></div>
 
-    <!-- Site header -->
+    {{-- Site header --}}
     <nav class="navbar modern-navbar site-header" role="navigation" aria-label="Main navigation">
         <div class="container navbar-inner">
             <div class="navbar-brand">
@@ -442,12 +335,12 @@
 
     @include('partials.guest-discovery')
 
-    <!-- Main Content -->
+    {{-- Main Content --}}
     <main class="modern-container">
         @yield('content')
     </main>
 
-    <!-- Footer -->
+    {{-- Footer --}}
     <footer class="modern-footer rd-footer">
         <div class="rd-footer-grid">
             <div class="rd-footer-brand">
@@ -507,7 +400,7 @@
         </div>
     </footer>
 
-    <!-- PWA Install Banner -->
+    {{-- PWA Install Banner --}}
     <div class="pwa-install-banner" id="pwaInstallBanner">
         <div class="pwa-install-content">
             <i class="fas fa-mobile-alt"></i>
@@ -522,72 +415,6 @@
         </div>
     </div>
 
-    <script>
-        // Dark Mode toggle is implemented in /assets/js/theme-manager.js
-        // (loaded with `defer` below). The pre-paint bootstrap in <head>
-        // already resolved the active theme using the same snake-case
-        // localStorage key (`airtoshare_theme`) and the `data-theme`
-        // attribute on <html>, so nothing needs to run inline here.
-
-        // PWA Install Prompt
-        let deferredPrompt;
-        const pwaInstallBanner = document.getElementById('pwaInstallBanner');
-        const pwaInstallBtn = document.getElementById('pwaInstallBtn');
-        const pwaDismissBtn = document.getElementById('pwaDismissBtn');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            console.log('beforeinstallprompt Event fired');
-            e.preventDefault();
-            deferredPrompt = e;
-
-            if (!localStorage.getItem('pwaInstallDismissed')) {
-                pwaInstallBanner.classList.add('show');
-            } else {
-                console.log('PWA banner suppressed: previously dismissed by user');
-            }
-        });
-
-        if (pwaInstallBtn) {
-            pwaInstallBtn.addEventListener('click', async () => {
-                if (deferredPrompt) {
-                    deferredPrompt.prompt();
-
-                    const {
-                        outcome
-                    } = await deferredPrompt.userChoice;
-                    console.log('User choice outcome:', outcome);
-
-                    if (outcome === 'accepted') {
-                        console.log('User added to home screen');
-                        showToast('success', 'Installed!', 'AirToShare added to your home screen');
-                    } else {
-                        console.log('User cancelled home screen install');
-                    }
-
-                    deferredPrompt = null;
-                    pwaInstallBanner.classList.remove('show');
-                }
-            });
-        }
-
-        if (pwaDismissBtn) {
-            pwaDismissBtn.addEventListener('click', () => {
-                localStorage.setItem('pwaInstallDismissed', 'true');
-                pwaInstallBanner.classList.remove('show');
-            });
-        }
-
-        // Register Service Worker for PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').then(registration => {
-                    console.log('ServiceWorker registration successful');
-                }, err => {
-                    console.log('ServiceWorker registration failed: ', err);
-                });
-            });
-        }
-    </script>
 </body>
 
 </html>

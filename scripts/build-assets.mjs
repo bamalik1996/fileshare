@@ -24,6 +24,11 @@ const SOURCES = [
     'public/assets/js/pwa-manager.js',
     'public/assets/js/realtime.js',
     'public/assets/js/clipboard-sync.js',
+    'public/assets/js/site.js',
+    'public/assets/js/guest-discovery.js',
+    'public/assets/js/feedback.js',
+    'public/assets/js/blog-index.js',
+    'public/assets/js/how-it-works.js',
 ];
 
 // Line endings are normalised so the hash matches AssetBuildManifestTest on
